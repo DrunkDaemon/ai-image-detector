@@ -1,0 +1,7 @@
+-r requirements.txt
+datasets
+pillow
+scikit-learn
+joblib
+pytest
+httpx
