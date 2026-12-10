@@ -4,9 +4,36 @@ Can a model tell real photos from AI-generated ones, and does it still work on g
 
 ## Results
 
-ROC AUC, real vs generator. Higher is better; 0.5 is random guessing.
+## Results
 
-(Paste `results_baseline.md` and `results_cnn.md` here, then write 3 to 4 sentences on what you found: where each model breaks, and what surprised you.)
+Evaluated two approaches — a baseline model and a CNN classifier — using ROC AUC to measure real-vs-AI-generated image discrimination. Testing covered Stable Diffusion 1.4 (seen generator) and SDXL, Midjourney, and DALL-E 2 (unseen generators).
+
+### Baseline Model
+
+| Generator | Clean | JPEG Q50 | Half Resolution | Blur |
+|---|---:|---:|---:|---:|
+| SD 1.4 (Seen) | 0.800 | 0.678 | 0.609 | 0.612 |
+| SDXL (Unseen) | 0.649 | 0.659 | 0.354 | 0.382 |
+| Midjourney (Unseen) | 0.589 | 0.601 | 0.465 | 0.483 |
+| DALL-E 2 (Unseen) | 0.504 | 0.291 | 0.525 | 0.546 |
+
+### CNN Classifier
+
+| Generator | Clean | JPEG Q50 | Half Resolution | Blur |
+|---|---:|---:|---:|---:|
+| SD 1.4 (Seen) | 0.996 | 0.996 | 0.995 | 0.994 |
+| SDXL (Unseen) | 0.551 | 0.561 | 0.588 | 0.585 |
+| Midjourney (Unseen) | 0.875 | 0.849 | 0.815 | 0.813 |
+| DALL-E 2 (Unseen) | 0.477 | 0.460 | 0.472 | 0.468 |
+
+### Key Observations
+
+- The CNN achieved excellent discrimination on the seen Stable Diffusion 1.4 generator, maintaining ROC AUC above 0.99 across all tested conditions.
+- Generalization varied across unseen generators, with Midjourney achieving the strongest CNN results.
+- SDXL and DALL-E 2 exposed limitations in cross-generator generalization.
+- Image transformations such as JPEG compression, downscaling, and blur were used to evaluate robustness.
+
+**Note:** ROC AUC measures discrimination between real and generated images. Results on unseen generators highlight the importance of evaluating generalization beyond the training distribution.
 
 ## Run it
 
